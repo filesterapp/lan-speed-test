@@ -13,29 +13,27 @@ Other self-hosted speed tests measure the way between a device and *the server*.
 
 ## Run it
 
-Download the program for your system from the [releases](https://github.com/filesterapp/lan-speed-test/releases) and start it. It prints the addresses to open.
+With Docker, on Linux:
+
+```sh
+docker run -d --name lan-speed-test --network host --restart unless-stopped ghcr.io/filesterapp/lan-speed-test
+```
+
+Then open `http://<address of that machine>:8090` on the first device. The image runs on amd64, arm64 and arm/v7, so a Raspberry Pi is enough. [compose.yaml](compose.yaml) does the same.
+
+Without host networking (Docker Desktop, port mapping), tell it the address other devices use:
+
+```sh
+docker run -d -p 8090:8090 ghcr.io/filesterapp/lan-speed-test -url http://192.168.1.10:8090
+```
+
+Without Docker, download the program for your system from the [releases](https://github.com/filesterapp/lan-speed-test/releases) and start it. It prints the addresses to open.
 
 The programs are not signed: macOS and Windows ask before they start one. Or build it yourself with Go 1.24 or newer:
 
 ```sh
 go install github.com/filesterapp/lan-speed-test@latest
 lan-speed-test
-```
-
-With Docker, on Linux:
-
-```sh
-git clone https://github.com/filesterapp/lan-speed-test && cd lan-speed-test
-docker compose up -d
-```
-
-Then open `http://<address of that machine>:8090` on the first device.
-
-Without host networking (Docker Desktop, port mapping), tell it the address other devices use:
-
-```sh
-docker build -t lan-speed-test .
-docker run -d -p 8090:8090 lan-speed-test -url http://192.168.1.10:8090
 ```
 
 | Option | Default | |

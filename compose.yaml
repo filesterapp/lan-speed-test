@@ -1,6 +1,7 @@
 services:
   lan-speed-test:
-    build: .
+    image: ghcr.io/filesterapp/lan-speed-test:latest
+    # build: . # from the source instead
     network_mode: host # so that the QR code shows this machine's address (Linux)
     read_only: true
     restart: unless-stopped
