@@ -1,0 +1,6 @@
+services:
+  lan-speed-test:
+    build: .
+    network_mode: host # so that the QR code shows this machine's address (Linux)
+    read_only: true
+    restart: unless-stopped

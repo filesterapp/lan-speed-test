@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LAN speed test between two devices</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <main>
+    <h1>LAN speed test</h1>
+    <p class="lead">How fast do two of your devices reach each other? Test data goes from one browser to the other, not to this server.</p>
+
+    <section id="start-view">
+      <button id="start" type="button">Start the test</button>
+      <p class="quiet">The second device can be a phone, a laptop or a TV with a browser.</p>
+      <form id="join">
+        <label for="typed">Started on another device? Type its code</label>
+        <div class="row">
+          <input id="typed" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="9" placeholder="ABC234" aria-describedby="bad">
+          <button type="submit" class="second">Join</button>
+        </div>
+        <p id="bad" role="alert" hidden>A code has 6 letters and numbers, without 0, 1, I and O.</p>
+      </form>
+    </section>
+
+    <section id="connecting-view" aria-live="polite" hidden>
+      <h2>Connecting…</h2>
+      <p>Keep this page open on both devices.</p>
+    </section>
+
+    <section id="waiting-view" class="share" hidden>
+      <svg id="qr" role="img" aria-label="QR code that opens this test on the second device"></svg>
+      <div>
+        <h2>Open the test on the second device</h2>
+        <p>Scan this with it, and the test starts by itself. Or open this page there and type the code <b id="code" class="code"></b></p>
+        <input id="link" type="text" readonly aria-label="Address for the second device">
+      </div>
+    </section>
+
+    <section id="result-view" hidden>
+      <h2 id="head" aria-live="polite">Testing… Keep both screens on.</h2>
+      <dl>
+        <div><dt>This device to the other</dt><dd><b id="out">–</b> Mbit/s</dd></div>
+        <div><dt>The other device to this one</dt><dd><b id="in">–</b> Mbit/s</dd></div>
+        <div><dt>Delay</dt><dd><b id="ping">–</b> ms</dd></div>
+        <div><dt>Delay varies by</dt><dd><b id="jitter">–</b> ms</dd></div>
+      </dl>
+      <p id="internet" hidden>The two devices are not in the same network: this is the speed over the internet, measured with up to 40 MB in each direction.</p>
+      <div id="done" hidden>
+        <p>1 GB from this device to the other takes about <strong id="gigabyte"></strong>.</p>
+        <p id="fast" hidden>This is close to the most a browser can measure. The network may be faster.</p>
+        <button id="again" type="button">Test again</button>
+      </div>
+    </section>
+
+    <section id="failed-view" aria-live="polite" hidden>
+      <h2 id="why"></h2>
+      <p id="hint"></p>
+      <button id="retry" type="button">Start again</button>
+    </section>
+  </main>
+  <footer>
+    <a href="https://github.com/filesterapp/lan-speed-test">Source code</a> ·
+    made by the people behind <a href="https://www.file.tc/">file.tc</a>, for sending files between your devices
+  </footer>
+  <noscript>This test needs JavaScript.</noscript>
+</body>
+</html>
