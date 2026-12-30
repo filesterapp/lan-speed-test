@@ -13,7 +13,9 @@ Other self-hosted speed tests measure the way between a device and *the server*.
 
 ## Run it
 
-With Go 1.24 or newer:
+Download the program for your system from the [releases](https://github.com/filesterapp/lan-speed-test/releases) and start it. It prints the addresses to open.
+
+The programs are not signed: macOS and Windows ask before they start one. Or build it yourself with Go 1.24 or newer:
 
 ```sh
 go install github.com/filesterapp/lan-speed-test@latest
@@ -67,7 +69,7 @@ Found a security problem? Please write to info@filester.app instead of opening a
 ```sh
 go test ./...
 node --test test/unit.test.mjs
-npm install --no-save playwright && npx playwright install && node test/browser.mjs
+npm install --no-save playwright && npx playwright install chromium firefox && node test/browser.mjs
 ```
 
 No build step and no JavaScript packages: `web/` is what the browser gets.

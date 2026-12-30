@@ -1,3 +1,4 @@
 /lan-speed-test
 /dist/
 .DS_Store
+/node_modules/
