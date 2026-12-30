@@ -42,6 +42,7 @@ lan-speed-test
 | `-url` | found by itself | address for the QR code when the page was opened as `localhost` |
 | `-proxy` | off | behind a reverse proxy: take the visitor's address from the last entry of `X-Forwarded-For` |
 | `-stun` | none | STUN servers, only for tests between different networks |
+| `-health` | | ask the server running on `-listen` whether it is well, then exit; for container health checks |
 
 ## How exact is it?
 

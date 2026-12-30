@@ -34,10 +34,17 @@ func main() {
 	stun := flag.String("stun", "", "comma-separated STUN servers, only needed for tests over the internet (e.g. stun:stun.example.org:3478)")
 	url := flag.String("url", "", "address other devices open, for the QR code of a page opened as localhost (e.g. http://192.168.1.10:8090/)")
 	proxy := flag.Bool("proxy", false, "behind a reverse proxy: take the visitor's address from X-Forwarded-For")
+	health := flag.Bool("health", false, "ask the server running on -listen whether it is well, then exit; for container health checks")
 	showVersion := flag.Bool("version", false, "print the version and exit")
 	flag.Parse()
 	if *showVersion {
 		fmt.Println(version)
+		return
+	}
+	if *health {
+		if err := checkHealth(*listen); err != nil {
+			log.Fatal(err)
+		}
 		return
 	}
 
@@ -63,6 +70,28 @@ func main() {
 	}
 	srv := &http.Server{Handler: newHandler(cfg), ReadHeaderTimeout: 10 * time.Second}
 	log.Fatal(srv.Serve(ln))
+}
+
+// checkHealth asks the server listening on that address. The container image
+// has no shell and no curl, so the program checks itself.
+func checkHealth(listen string) error {
+	host, port, err := net.SplitHostPort(listen)
+	if err != nil {
+		return err
+	}
+	if ip := net.ParseIP(host); host == "" || (ip != nil && ip.IsUnspecified()) {
+		host = "localhost"
+	}
+	client := http.Client{Timeout: 3 * time.Second}
+	res, err := client.Get("http://" + net.JoinHostPort(host, port) + "/healthz")
+	if err != nil {
+		return err
+	}
+	defer res.Body.Close()
+	if res.StatusCode != http.StatusOK {
+		return fmt.Errorf("health check: %s", res.Status)
+	}
+	return nil
 }
 
 func newHandler(cfg config) http.Handler {
