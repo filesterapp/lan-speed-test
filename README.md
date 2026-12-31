@@ -27,6 +27,8 @@ Without host networking (Docker Desktop, port mapping), tell it the address othe
 docker run -d -p 8090:8090 ghcr.io/filesterapp/lan-speed-test -url http://192.168.1.10:8090
 ```
 
+On TrueNAS, install it from the [app catalog](https://apps.truenas.com/catalog/lan-speed-test/): search for "LAN Speed Test".
+
 Without Docker, download the program for your system from the [releases](https://github.com/filesterapp/lan-speed-test/releases) and start it. It prints the addresses to open.
 
 The programs are not signed: macOS and Windows ask before they start one. Or build it yourself with Go 1.24 or newer:
